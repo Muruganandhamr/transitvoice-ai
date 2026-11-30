@@ -1,7 +1,7 @@
 # Round 2 submission checklist (deadline 30 Nov, 11:59 pm, one submission only)
 
 ## 1. GitHub (public)
-- [ ] `git init && git add . && git commit -m "Train and Bus Helper"`
+- [ ] `git init && git add . && git commit -m "TransitVoice AI"`
 - [ ] Create a **public** repo, push: `git remote add origin <url> && git push -u origin main`
 - [ ] No `.env` committed (it is in `.gitignore`); `.env.example` is present
 - [ ] `docker-compose.yml` has `ports: - "3000:80"`
@@ -18,7 +18,7 @@
 - [ ] Plays when logged out
 
 ## 4. Pitch deck
-- [ ] `Train-and-Bus-Helper-Pitch.pdf` (text-based, covers all 4 required points)
+- [ ] `TransitVoice-AI-Pitch.pdf` (text-based, covers all 4 required points)
 - [ ] Open it, select text to confirm it is real text, not pictures
 - [ ] Replace any number you cannot source (Chennai ridership is your Round 1 estimate)
 

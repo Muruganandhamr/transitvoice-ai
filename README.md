@@ -1,4 +1,4 @@
-# Train and Bus Helper
+# TransitVoice AI
 
 A voice-first assistant for people in Chennai who struggle with transport apps.
 Say **"When is the next bus to T. Nagar?"** and hear **"Bus 21G arrives in 6 minutes."**
@@ -71,6 +71,3 @@ Each part can be tested alone (`src/lib/`):
 ## Configuration
 
 `.env.example` lists one optional placeholder. The app starts without any `.env`.
-"# train-and-bus-helper" 
-"# train-and-bus-helper" 
-"# train-and-bus-helper" 

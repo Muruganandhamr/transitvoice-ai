@@ -6,7 +6,7 @@ Do one dry run first. Keep your room quiet for the first take, then do the noisy
 
 | Time | Show | Say / do |
 |---|---|---|
-| 0:00 | Title card or app home | "In Chennai, finding out when the next bus arrives takes several screens. For seniors, domestic workers and first-time smartphone users, that means guessing. Train and Bus Helper fixes it with one spoken question." |
+| 0:00 | Title card or app home | "In Chennai, finding out when the next bus arrives takes several screens. For seniors, domestic workers and first-time smartphone users, that means guessing. TransitVoice AI fixes it with one spoken question." |
 | 0:20 | Tap mic | Say: **"When is the next bus to T. Nagar?"** App asks which stop. |
 | 0:35 | Reply on screen | Say: **"Adyar Depot."** Big card: 21G, minutes, to T. Nagar. Point out it is spoken first, shown second. |
 | 0:55 | Follow-up | Say: **"Remind me when it's two stops away."** Wait a few seconds for the yellow alert. |
