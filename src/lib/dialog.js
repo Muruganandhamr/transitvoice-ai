@@ -1,13 +1,14 @@
 // Dialog engine: a pure function. (state, what the user said) -> (new state, reply).
 // No browser APIs here, so the whole conversation can be tested in Node.
 import { parseUtterance, findStops, isYes, isNo, norm, parseStopsAway } from './parser.js';
-import { direct, planTrip, nearestAlternative, nearestStationFor, nextArrival } from './timetable.js';
+import { directPreferMode, planTrip, nearestAlternative, nearestStationFor, nextArrival } from './timetable.js';
 import { R, POPULAR } from './reply.js';
 
 export const CONFIDENCE_MIN = 0.6;
 
-export const initialState = () => ({
-  slots: { intent: null, origin: null, destination: null }, // stop id, or array of ids if ambiguous
+// `origin` can be pre-filled from GPS (nearest stop), so we skip "Which stop are you at?".
+export const initialState = (origin = null) => ({
+  slots: { intent: null, origin, destination: null, mode: null }, // stop id, or array of ids if ambiguous
   pending: null, // {type:'slot'|'confirm'|'disambiguate', ...}
   last: null,    // last bus answer, used by "remind me"
   failures: 0
@@ -29,6 +30,8 @@ export function respond(state, { text, confidence = 1 }, ctx) {
   const p = parseUtterance(t, data.stops);
 
   if (p.intent === 'reset') return ok(initialState(), R.welcome());
+  if (p.intent === 'thanks' && !p.matches.length) return ok(state, R.thanks());
+  if (p.intent === 'help' && !p.matches.length) return ok({ ...state, pending: null }, R.help());
 
   // 1. Waiting for yes/no on a low-confidence guess
   if (state.pending?.type === 'confirm') {
@@ -76,7 +79,8 @@ function buildSlots(state, p) {
     intent: p.intent,
     origin: p.origin ?? state.slots.origin,
     destination: p.intent === 'remind' ? state.slots.destination : p.destination,
-    stopsAway: parseStopsAway(p.text)
+    stopsAway: parseStopsAway(p.text),
+    mode: p.mode ?? (p.intent === 'platform' ? 'train' : null)
   };
 }
 
@@ -109,8 +113,8 @@ function run(state, ctx) {
     return ok({ ...state, last: lastFrom(trip.legs[0], trip.wait) }, R.plan(data, trip));
   }
   // intent === 'next'
-  const best = direct(data, origin, destination, nowMin)[0];
-  if (best) return ok({ ...state, last: lastFrom({ route: best.route }, best.wait) }, R.next(data, best, destination));
+  const [best, ...others] = directPreferMode(data, origin, destination, nowMin, state.slots.mode);
+  if (best) return ok({ ...state, last: lastFrom({ route: best.route }, best.wait) }, R.next(data, { ...best, from: origin }, destination, others));
   const trip = planTrip(data, origin, destination, nowMin);
   if (trip) return ok({ ...state, last: lastFrom(trip.legs[0], trip.wait) }, R.plan(data, trip));
   return ok(state, R.notFound(data, nearestAlternative(data, origin, destination, nowMin)));

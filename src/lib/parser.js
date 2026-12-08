@@ -7,13 +7,15 @@ export const norm = (s = '') =>
 export const TAMIL_LEXICON = {
   eppo: 'when', varum: 'will come', enga: 'where', entha: 'which',
   poga: 'to go', irundhu: 'from', aam: 'yes', ama: 'yes', sari: 'yes',
-  illa: 'no', illai: 'no', venam: 'no', nyabagam: 'remind'
+  illa: 'no', illai: 'no', venam: 'no', nyabagam: 'remind', nandri: 'thank you',
+  eppadi: 'how', nadaimedai: 'platform'
 };
 
 const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, irandu: 2, moonu: 3 };
 const SKIP = new Set(['to', 'the', 'bus', 'next', 'when', 'from', 'for', 'at', 'in', 'near', 'train',
   'which', 'platform', 'how', 'do', 'go', 'get', 'me', 'remind', 'stops', 'away', 'is', 'my', 'i', 'said',
-  'eppo', 'varum', 'enga', 'entha', 'poga', 'yes', 'no', 'illa', 'sari', 'please', 'will', 'can', 'what', 'time']);
+  'eppo', 'varum', 'enga', 'entha', 'poga', 'yes', 'no', 'illa', 'sari', 'please', 'will', 'can', 'what', 'time',
+  'metro', 'local', 'reach', 'take', 'should', 'there', 'going', 'want', 'need', 'help', 'thanks', 'nandri', 'eppadi']);
 
 export function lev(a, b) {
   const m = a.length, n = b.length;
@@ -61,8 +63,10 @@ export const isNo = t => /^(no|nope|illa|illai|venam|wrong)\b/.test(t);
 
 export function detectIntent(t) {
   if (/^(start over|cancel|reset|restart)\b/.test(t)) return 'reset';
+  if (/^(thank you|thanks|thank u|nandri|super|ok thanks)\b/.test(t)) return 'thanks';
+  if (/\b(what can (i|you) (say|ask|do)|help me|^help$|how does this work)\b/.test(t)) return 'help';
   if (/\b(remind|alert|stops? away|nyabagam)\b/.test(t)) return 'remind';
-  if (/\bplatform\b/.test(t)) return 'platform';
+  if (/\b(platform|nadaimedai)\b/.test(t)) return 'platform';
   if (/\b(how (do|can|to) i (go|get|reach)|plan|route|eppadi)\b/.test(t)) return 'plan';
   return 'next'; // "when", "next", "eppo varum", "entha bus" all land here
 }
@@ -73,11 +77,19 @@ export function parseStopsAway(t) {
   return Number(m[1]) || WORDS[m[1]] || 2;
 }
 
+// Which kind of vehicle the person asked for, if any ("next metro to Airport").
+export function detectMode(t) {
+  if (/\bmetro\b/.test(t)) return 'metro';
+  if (/\b(train|local|railway|rail)\b/.test(t)) return 'train';
+  if (/\bbus\b/.test(t)) return 'bus';
+  return null;
+}
+
 // Full parse: intent + which stop is the origin / destination (if marked).
 export function parseUtterance(text, stops) {
   const t = norm(text);
   const { tokens, matches } = findStops(t, stops);
-  const out = { text: t, intent: detectIntent(t), origin: null, destination: null, unmarked: [], matches };
+  const out = { text: t, intent: detectIntent(t), mode: detectMode(t), origin: null, destination: null, unmarked: [], matches };
   for (const m of matches) {
     const before = tokens[m.start - 1], before2 = tokens[m.start - 2], after = tokens[m.end];
     const value = m.ids.length === 1 ? m.ids[0] : m.ids; // array = ambiguous

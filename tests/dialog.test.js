@@ -87,3 +87,39 @@ test('no bus found: honest message + nearest alternative', () => {
   const r = respond(initialState(), { text: 'next bus to t nagar from adyar depot', confidence: 1 }, night);
   assert.match(r.reply.speech, /couldn't find a bus on that route right now/);
 });
+
+// ---- v1.0 additions ----
+import { nearestStop } from '../src/lib/timetable.js';
+
+test('GPS: nearest stop is found, and a pre-filled origin skips "Which stop are you at?"', () => {
+  assert.equal(nearestStop(data, 13.0070, 80.2570).id, 'adyar-depot');
+  const r = say(initialState('adyar-depot'), 'When is the next bus to T. Nagar?');
+  assert.match(r.reply.speech, /Bus 21G to T\. Nagar arrives in/);
+});
+
+test('asking for a metro prefers the metro', () => {
+  const r = say(initialState('central'), 'next metro to Airport');
+  assert.equal(r.reply.card.mode, 'metro');
+  assert.match(r.reply.speech, /Blue Line metro to Airport/);
+});
+
+test('"Mambalam" (the real station name) resolves to T. Nagar', () => {
+  assert.deepEqual(findStops('mambalam', data.stops).matches[0].ids, ['t-nagar']);
+});
+
+test('help and thanks get short, friendly replies', () => {
+  assert.match(say(initialState(), 'what can I ask').reply.speech, /next bus to T\. Nagar/);
+  assert.match(say(initialState(), 'nandri').reply.speech, /Safe journey/);
+});
+
+test('every answer carries a Tamil caption', () => {
+  const r = say(initialState('adyar-depot'), 'T. Nagar bus eppo varum?');
+  assert.match(r.reply.ta, /தி\. நகர்/);
+  assert.equal(r.reply.card.kind, 'next');
+});
+
+test('answer card lists other options and a fare', () => {
+  const r = say(initialState('egmore'), 'next to T Nagar');
+  assert.ok(r.reply.card.fare > 0);
+  assert.ok(Array.isArray(r.reply.card.options));
+});

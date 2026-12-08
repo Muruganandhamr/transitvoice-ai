@@ -59,7 +59,7 @@ export function planTrip(data, from, to, nowMin) {
 
 export const platformAt = (route, stop) => route.stops[idx(route, stop)]?.platform ?? null;
 
-const km = (a, b) => Math.hypot((a.lat - b.lat) * 111, (a.lng - b.lng) * 108);
+export const km = (a, b) => Math.hypot((a.lat - b.lat) * 111, (a.lng - b.lng) * 108);
 
 // For "which platform": the station closest to the user from which a train reaches `to`.
 export function nearestStationFor(data, from, to, nowMin) {
@@ -88,4 +88,20 @@ export function nearestAlternative(data, from, to, nowMin) {
     }
   }
   return best;
+}
+
+// Closest stop to a GPS position, so we don't have to ask "Which stop are you at?".
+export function nearestStop(data, lat, lng) {
+  let best = null;
+  for (const s of data.stops) {
+    const d = km({ lat, lng }, s);
+    if (!best || d < best.km) best = { id: s.id, km: d };
+  }
+  return best;
+}
+
+// Pick a mode-specific answer when the person asked for one, else the soonest of anything.
+export function directPreferMode(data, from, to, nowMin, mode) {
+  const picked = mode ? direct(data, from, to, nowMin, mode) : [];
+  return picked.length ? picked : direct(data, from, to, nowMin);
 }

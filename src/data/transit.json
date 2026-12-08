@@ -1,27 +1,38 @@
 {
+  "meta": {
+    "city": "Chennai",
+    "source": "Mock schedule for demo. Route numbers, times, platforms and fares are illustrative, not official MTC / CMRL / Southern Railway data.",
+    "live": false
+  },
   "stops": [
-    {"id":"adyar-depot","name":"Adyar Depot","aliases":["adyar","adyar depot","adyar bus depot","depot","adyar bus stand"],"lat":13.0067,"lng":80.2574},
-    {"id":"adyar-signal","name":"Adyar Signal","aliases":["adyar","adyar signal","signal","adyar junction"],"lat":13.0012,"lng":80.2565},
-    {"id":"t-nagar","name":"T. Nagar","aliases":["t nagar","tnagar","thyagaraya nagar","thiyagaraya nagar","pondy bazaar","ranganathan street","panagal park"],"lat":13.0418,"lng":80.2341},
-    {"id":"guindy","name":"Guindy","aliases":["guindy","kindi","guindy station","race course"],"lat":13.0067,"lng":80.2206},
-    {"id":"tambaram","name":"Tambaram","aliases":["tambaram","thambaram","tambaram station"],"lat":12.9249,"lng":80.1000},
-    {"id":"saidapet","name":"Saidapet","aliases":["saidapet","saidapettai","saidapet station"],"lat":13.0213,"lng":80.2231},
-    {"id":"mylapore","name":"Mylapore","aliases":["mylapore","mailapur","kapaleeshwarar temple","kapali temple"],"lat":13.0368,"lng":80.2676},
-    {"id":"egmore","name":"Egmore","aliases":["egmore","ezhumbur","egmore station"],"lat":13.0732,"lng":80.2609},
-    {"id":"central","name":"Central","aliases":["central","chennai central","central station","moore market"],"lat":13.0827,"lng":80.2707}
+    {"id":"adyar-depot","name":"Adyar Depot","ta":"அடையாறு டிப்போ","aliases":["adyar","adyar depot","adyar bus depot","depot","adyar bus stand"],"lat":13.0067,"lng":80.2574},
+    {"id":"adyar-signal","name":"Adyar Signal","ta":"அடையாறு சிக்னல்","aliases":["adyar","adyar signal","signal","adyar junction"],"lat":13.0012,"lng":80.2565},
+    {"id":"t-nagar","name":"T. Nagar","ta":"தி. நகர்","aliases":["t nagar","tnagar","thyagaraya nagar","thiyagaraya nagar","pondy bazaar","ranganathan street","panagal park","mambalam"],"lat":13.0418,"lng":80.2341},
+    {"id":"guindy","name":"Guindy","ta":"கிண்டி","aliases":["guindy","kindi","guindy station","race course"],"lat":13.0067,"lng":80.2206},
+    {"id":"tambaram","name":"Tambaram","ta":"தாம்பரம்","aliases":["tambaram","thambaram","tambaram station"],"lat":12.9249,"lng":80.1000},
+    {"id":"saidapet","name":"Saidapet","ta":"சைதாப்பேட்டை","aliases":["saidapet","saidapettai","saidapet station"],"lat":13.0213,"lng":80.2231},
+    {"id":"mylapore","name":"Mylapore","ta":"மயிலாப்பூர்","aliases":["mylapore","mailapur","kapaleeshwarar temple","kapali temple"],"lat":13.0368,"lng":80.2676},
+    {"id":"egmore","name":"Egmore","ta":"எழும்பூர்","aliases":["egmore","ezhumbur","egmore station"],"lat":13.0732,"lng":80.2609},
+    {"id":"central","name":"Central","ta":"சென்ட்ரல்","aliases":["central","chennai central","central station","moore market"],"lat":13.0827,"lng":80.2707},
+    {"id":"koyambedu","name":"Koyambedu","ta":"கோயம்பேடு","aliases":["koyambedu","cmbt","koyambedu bus stand","omni bus stand","koyambedu market"],"lat":13.0694,"lng":80.1948},
+    {"id":"airport","name":"Airport","ta":"விமான நிலையம்","aliases":["airport","chennai airport","meenambakkam","flight"],"lat":12.9811,"lng":80.1636}
   ],
   "routes": [
-    {"id":"21G","mode":"bus","headway":15,"phase":3,"first":300,"last":1380,"stops":[{"stop":"adyar-depot","offset":0},{"stop":"saidapet","offset":12},{"stop":"t-nagar","offset":22}]},
-    {"id":"29C","mode":"bus","headway":12,"phase":5,"first":300,"last":1380,"stops":[{"stop":"t-nagar","offset":0},{"stop":"saidapet","offset":9},{"stop":"guindy","offset":16}]},
-    {"id":"27B","mode":"bus","headway":10,"phase":2,"first":300,"last":1380,"stops":[{"stop":"central","offset":0},{"stop":"egmore","offset":6},{"stop":"t-nagar","offset":24}]},
-    {"id":"5C","mode":"bus","headway":20,"phase":8,"first":300,"last":1350,"stops":[{"stop":"mylapore","offset":0},{"stop":"adyar-signal","offset":10},{"stop":"adyar-depot","offset":14}]},
-    {"id":"47D","mode":"bus","headway":18,"phase":6,"first":300,"last":1350,"stops":[{"stop":"adyar-signal","offset":0},{"stop":"guindy","offset":11},{"stop":"saidapet","offset":19}]},
-    {"id":"M70","mode":"bus","headway":25,"phase":10,"first":330,"last":1320,"stops":[{"stop":"mylapore","offset":0},{"stop":"t-nagar","offset":14},{"stop":"guindy","offset":30}]},
-    {"id":"Egmore-Tambaram Local","mode":"train","headway":20,"phase":4,"first":300,"last":1380,
+    {"id":"21G","mode":"bus","fare":15,"headway":15,"phase":3,"first":300,"last":1380,"stops":[{"stop":"adyar-depot","offset":0},{"stop":"saidapet","offset":12},{"stop":"t-nagar","offset":22}]},
+    {"id":"29C","mode":"bus","fare":12,"headway":12,"phase":5,"first":300,"last":1380,"stops":[{"stop":"t-nagar","offset":0},{"stop":"saidapet","offset":9},{"stop":"guindy","offset":16}]},
+    {"id":"27B","mode":"bus","fare":15,"headway":10,"phase":2,"first":300,"last":1380,"stops":[{"stop":"central","offset":0},{"stop":"egmore","offset":6},{"stop":"t-nagar","offset":24}]},
+    {"id":"5C","mode":"bus","fare":10,"headway":20,"phase":8,"first":300,"last":1350,"stops":[{"stop":"mylapore","offset":0},{"stop":"adyar-signal","offset":10},{"stop":"adyar-depot","offset":14}]},
+    {"id":"47D","mode":"bus","fare":12,"headway":18,"phase":6,"first":300,"last":1350,"stops":[{"stop":"adyar-signal","offset":0},{"stop":"guindy","offset":11},{"stop":"saidapet","offset":19}]},
+    {"id":"M70","mode":"bus","fare":20,"headway":25,"phase":10,"first":330,"last":1320,"stops":[{"stop":"mylapore","offset":0},{"stop":"t-nagar","offset":14},{"stop":"guindy","offset":30},{"stop":"koyambedu","offset":48}]},
+    {"id":"Egmore-Tambaram Local","mode":"train","fare":10,"headway":20,"phase":4,"first":300,"last":1380,
       "stops":[{"stop":"egmore","offset":0,"platform":"1"},{"stop":"t-nagar","offset":9,"platform":"2"},{"stop":"saidapet","offset":14,"platform":"2"},{"stop":"guindy","offset":19,"platform":"1"},{"stop":"tambaram","offset":38,"platform":"3"}]},
-    {"id":"Tambaram-Egmore Local","mode":"train","headway":20,"phase":13,"first":300,"last":1380,
+    {"id":"Tambaram-Egmore Local","mode":"train","fare":10,"headway":20,"phase":13,"first":300,"last":1380,
       "stops":[{"stop":"tambaram","offset":0,"platform":"1"},{"stop":"guindy","offset":17,"platform":"2"},{"stop":"saidapet","offset":22,"platform":"1"},{"stop":"t-nagar","offset":27,"platform":"1"},{"stop":"egmore","offset":36,"platform":"4"}]},
-    {"id":"Central-Guindy Local","mode":"train","headway":30,"phase":9,"first":330,"last":1350,
-      "stops":[{"stop":"central","offset":0,"platform":"5"},{"stop":"egmore","offset":5,"platform":"2"},{"stop":"saidapet","offset":22,"platform":"2"},{"stop":"guindy","offset":27,"platform":"2"}]}
+    {"id":"Central-Guindy Local","mode":"train","fare":5,"headway":30,"phase":9,"first":330,"last":1350,
+      "stops":[{"stop":"central","offset":0,"platform":"5"},{"stop":"egmore","offset":5,"platform":"2"},{"stop":"saidapet","offset":22,"platform":"2"},{"stop":"guindy","offset":27,"platform":"2"}]},
+    {"id":"Blue Line","mode":"metro","fare":40,"headway":7,"phase":1,"first":300,"last":1380,
+      "stops":[{"stop":"central","offset":0,"platform":"1"},{"stop":"saidapet","offset":16,"platform":"1"},{"stop":"guindy","offset":20,"platform":"1"},{"stop":"airport","offset":28,"platform":"1"}]},
+    {"id":"Green Line","mode":"metro","fare":30,"headway":8,"phase":3,"first":300,"last":1380,
+      "stops":[{"stop":"central","offset":0,"platform":"2"},{"stop":"egmore","offset":3,"platform":"2"},{"stop":"koyambedu","offset":17,"platform":"2"}]}
   ]
 }
